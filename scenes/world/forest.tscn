@@ -1,59 +1,16 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=2 format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/world/stone.tscn" id="1_stone"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_top"]
-size = Vector2(1344, 32)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_bottom"]
-size = Vector2(1344, 32)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_left"]
-size = Vector2(32, 720)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_right"]
-size = Vector2(32, 720)
+[ext_resource type="Script" path="res://scripts/world/forest.gd" id="1_forest"]
 
 [node name="Forest" type="Node2D"]
+script = ExtResource("1_forest")
 
-[node name="Ground" type="StaticBody2D" parent="."]
+[node name="Ground" type="TileMapLayer" parent="."]
 
-[node name="WallTop" type="CollisionShape2D" parent="Ground"]
-position = Vector2(640, -16)
-shape = SubResource("RectangleShape2D_wall_top")
+[node name="Bounds" type="Node2D" parent="."]
 
-[node name="WallBottom" type="CollisionShape2D" parent="Ground"]
-position = Vector2(640, 736)
-shape = SubResource("RectangleShape2D_wall_bottom")
-
-[node name="WallLeft" type="CollisionShape2D" parent="Ground"]
-position = Vector2(-16, 360)
-shape = SubResource("RectangleShape2D_wall_left")
-
-[node name="WallRight" type="CollisionShape2D" parent="Ground"]
-position = Vector2(1296, 360)
-shape = SubResource("RectangleShape2D_wall_right")
-
-[node name="Visual" type="Polygon2D" parent="Ground"]
-color = Color(0.22, 0.34, 0.2, 1)
-polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
+[node name="BoundsDebug" type="Node2D" parent="."]
 
 [node name="Stones" type="Node2D" parent="."]
 
-[node name="Stone1" parent="Stones" instance=ExtResource("1_stone")]
-position = Vector2(820, 160)
-
-[node name="Stone2" parent="Stones" instance=ExtResource("1_stone")]
-position = Vector2(1040, 300)
-
-[node name="Stone3" parent="Stones" instance=ExtResource("1_stone")]
-position = Vector2(960, 540)
-
-[node name="Stone4" parent="Stones" instance=ExtResource("1_stone")]
-position = Vector2(720, 620)
-
-[node name="Stone5" parent="Stones" instance=ExtResource("1_stone")]
-position = Vector2(200, 620)
-
-[node name="Stone6" parent="Stones" instance=ExtResource("1_stone")]
-position = Vector2(1120, 140)
+[node name="Bushes" type="Node2D" parent="."]

@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/bush.gd" id="1_bush"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/bush_berries.svg" id="2_berries"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/bush_empty.svg" id="3_empty"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bush"]
+radius = 24.0
+
+[node name="Bush" type="Area2D" groups=["bushes"]]
+script = ExtResource("1_bush")
+berries_texture = ExtResource("2_berries")
+empty_texture = ExtResource("3_empty")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_berries")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_bush")

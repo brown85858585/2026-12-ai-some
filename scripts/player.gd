@@ -1,20 +1,28 @@
 class_name Player
-extends CharacterBody2D
+extends RigidBody2D
 
-## One player prefab shared by all 4 local players.
-## Movement uses acceleration and friction, so velocity ramps up and slows down smoothly.
+## Один префаб для всех 4 игроков.
+## Тело — RigidBody2D: физика сама вращает персонажа от ударов и толчков,
+## а мы только прикладываем силу в направлении нажатых клавиш.
 
 @export var player_index: int = 1
-@export var max_speed: float = 320.0
-@export var acceleration: float = 2000.0
-@export var friction: float = 2600.0
+@export var move_force: float = 200.0    # Сила движения (нужно подобрать под массу тела)
+@export var pickup_rise: float = 32.0
+@export var pickup_duration: float = 1.0
+@export var rotation_return_speed: float = 10.0  # Жёсткость: как сильно тянет к нулю
+@export var rotation_damping: float = 1.0       # Гасит колебания, чтобы не болталось туда-сюда
+
+var is_alive: bool = true
 
 var p_move_up: StringName = &""
 var p_move_down: StringName = &""
 var p_move_left: StringName = &""
 var p_move_right: StringName = &""
-var p_action_1: StringName = &""
-var p_action_2: StringName = &""
+
+@onready var p_pickup_label: Label = $PickupLabel
+
+var p_pickup_tween: Tween
+var p_pickup_base_position: Vector2 = Vector2.ZERO
 
 
 func _ready() -> void:
@@ -23,24 +31,35 @@ func _ready() -> void:
 	p_move_down = StringName(prefix + "move_down")
 	p_move_left = StringName(prefix + "move_left")
 	p_move_right = StringName(prefix + "move_right")
-	p_action_1 = StringName(prefix + "action_1")
-	p_action_2 = StringName(prefix + "action_2")
-	_validate_actions()
+
+	p_pickup_base_position = p_pickup_label.position
+	p_pickup_label.visible = false
 
 
 func _physics_process(delta: float) -> void:
 	var direction: Vector2 = Input.get_vector(p_move_left, p_move_right, p_move_up, p_move_down)
 	if direction.length_squared() > 0.0:
-		velocity = velocity.move_toward(direction * max_speed, acceleration * delta)
-	else:
-		velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
-	move_and_slide()
+		# Прикладываем силу: физика сама разгоняет тело с учётом массы,
+		# трения и столкновений — и раскручивает его при ударах
+		apply_force(direction * move_force)
+	# Если ничего не нажато — силу не прикладываем, тело тормозит
+	# естественным линейным демпфированием (Linear Damp в инспекторе)
+	# Пружина: тянем угол к нулю и гасим вращение
+	apply_torque(-wrapf(rotation, -PI, PI) * rotation_return_speed * mass
+			- angular_velocity * rotation_damping * mass)
+
+func show_pickup(text: String = "+1") -> void:
+	if p_pickup_tween != null and p_pickup_tween.is_valid():
+		p_pickup_tween.kill()
+	p_pickup_label.text = text
+	p_pickup_label.visible = true
+	p_pickup_label.position = p_pickup_base_position
+	p_pickup_label.modulate.a = 1.0
+	p_pickup_tween = create_tween()
+	p_pickup_tween.tween_property(p_pickup_label, "position:y", p_pickup_base_position.y - pickup_rise, pickup_duration)
+	p_pickup_tween.parallel().tween_property(p_pickup_label, "modulate:a", 0.0, pickup_duration)
+	p_pickup_tween.tween_callback(_hide_pickup_label)
 
 
-func _validate_actions() -> void:
-	var actions: Array[StringName] = [
-		p_move_up, p_move_down, p_move_left, p_move_right, p_action_1, p_action_2
-	]
-	for action in actions:
-		if not InputMap.has_action(action):
-			push_warning("Player %d: input action '%s' is not defined in InputMap." % [player_index, String(action)])
+func _hide_pickup_label() -> void:
+	p_pickup_label.visible = false
