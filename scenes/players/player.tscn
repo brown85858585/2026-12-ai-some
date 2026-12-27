@@ -1,7 +1,11 @@
-[gd_scene format=3 uid="uid://bi62lxigk873e"]
+[gd_scene load_steps=9 format=3 uid="uid://bi62lxigk873e"]
 
 [ext_resource type="Script" uid="uid://cd2ahv3teyi8d" path="res://scripts/player.gd" id="1_player"]
 [ext_resource type="Texture2D" uid="uid://cvov2be13w2cv" path="res://assets/placeholders/player.svg" id="2_player_tex"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/head.svg" id="3_head_tex"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx_step_grass.wav" id="4_step_grass"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx_step_stone.wav" id="5_step_stone"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx_berry.wav" id="6_berry"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_player"]
 radius = 14.0
@@ -12,12 +16,23 @@ gravity_scale = 0.0
 linear_damp = 6.0
 script = ExtResource("1_player")
 move_force = 200.0
+step_grass_stream = ExtResource("4_step_grass")
+step_stone_stream = ExtResource("5_step_stone")
+pickup_stream = ExtResource("6_berry")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=128401354]
+[node name="Body" type="Sprite2D" parent="." unique_id=128401354]
 texture = ExtResource("2_player_tex")
+
+[node name="Head" type="Sprite2D" parent="." unique_id=1013728054]
+position = Vector2(0, -13)
+texture = ExtResource("3_head_tex")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=880702959]
 shape = SubResource("CircleShape2D_player")
+
+[node name="StepPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1013728055]
+
+[node name="PickupPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1013728056]
 
 [node name="PickupLabel" type="Label" parent="." unique_id=1013728053]
 visible = false
