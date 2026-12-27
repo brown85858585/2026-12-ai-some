@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hub.gd" id="1_hub"]
+[ext_resource type="Script" path="res://scripts/world/campfire.gd" id="2_campfire"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/campfire.svg" id="3_campfire_tex"]
+[ext_resource type="PackedScene" path="res://scenes/world/crate.tscn" id="4_crate"]
+[ext_resource type="PackedScene" path="res://scenes/world/portal.tscn" id="5_portal"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/sign_forest.svg" id="6_sign"]
+
+[node name="Hub" type="Node2D"]
+script = ExtResource("1_hub")
+
+[node name="Ground" type="TileMapLayer" parent="."]
+
+[node name="Bounds" type="Node2D" parent="."]
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="Spawn1" type="Marker2D" parent="SpawnPoints" groups=["spawn_points"]]
+
+[node name="Spawn2" type="Marker2D" parent="SpawnPoints" groups=["spawn_points"]]
+
+[node name="Spawn3" type="Marker2D" parent="SpawnPoints" groups=["spawn_points"]]
+
+[node name="Spawn4" type="Marker2D" parent="SpawnPoints" groups=["spawn_points"]]
+
+[node name="Campfire" type="Node2D" parent="."]
+script = ExtResource("2_campfire")
+
+[node name="Sprite2D" type="Sprite2D" parent="Campfire"]
+texture = ExtResource("3_campfire_tex")
+
+[node name="Crates" type="Node2D" parent="."]
+
+[node name="Crate1" parent="Crates" instance=ExtResource("4_crate")]
+
+[node name="Crate2" parent="Crates" instance=ExtResource("4_crate")]
+
+[node name="PortalToForest" parent="." instance=ExtResource("5_portal")]
+target_scene_path = "res://scenes/world/forest.tscn"
+target_location = &"forest"
+target_surface = &"grass"
+
+[node name="Sign" type="Sprite2D" parent="PortalToForest"]
+position = Vector2(0, -96)
+texture = ExtResource("6_sign")
