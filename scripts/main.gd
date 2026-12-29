@@ -20,15 +20,19 @@ func _ready() -> void:
 	_load_location(initial_scene_path, initial_location, initial_surface)
 	p_pause_overlay.visible = get_tree().paused
 
-
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(ACTION_PAUSE):
+		_set_input_handled()
 		_toggle_pause()
-		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed(ACTION_RESTART):
+		_set_input_handled()
 		_restart()
-		get_viewport().set_input_as_handled()
 
+
+func _set_input_handled() -> void:
+	var viewport: Viewport = get_viewport()
+	if viewport != null:
+		viewport.set_input_as_handled()
 
 func _toggle_pause() -> void:
 	var paused: bool = not get_tree().paused

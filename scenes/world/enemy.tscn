@@ -1,24 +1,24 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://m6hvcg577xa8"]
 
-[ext_resource type="Script" path="res://scripts/world/enemy.gd" id="1_enemy"]
-[ext_resource type="Texture2D" path="res://assets/placeholders/enemy.svg" id="2_enemy_tex"]
+[ext_resource type="Script" uid="uid://dlml5362a74ls" path="res://scripts/world/enemy.gd" id="1_enemy"]
+[ext_resource type="Texture2D" uid="uid://dnnmovvy4fdc7" path="res://assets/placeholders/enemy.svg" id="2_enemy_tex"]
 [ext_resource type="PackedScene" path="res://scenes/world/berry_pickup.tscn" id="3_berry_pickup"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_enemy"]
 radius = 15.0
 
-[node name="Enemy" type="RigidBody2D" groups=["enemies"]]
-mass = 1.0
+[node name="Enemy" type="RigidBody2D" unique_id=1643163430 groups=["enemies"]]
 gravity_scale = 0.0
-linear_damp = 4.0
-angular_damp = 4.0
 contact_monitor = true
 max_contacts_reported = 8
+linear_damp = 4.0
+angular_damp = 4.0
 script = ExtResource("1_enemy")
+slow_duration = 2.0
 berry_pickup_scene = ExtResource("3_berry_pickup")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1419732618]
 texture = ExtResource("2_enemy_tex")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=314253563]
 shape = SubResource("CircleShape2D_enemy")
